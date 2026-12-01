@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スタッフ管理</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+勤務管理システム
+<small>SHIFT MANAGEMENT</small>
+</div>
+
+<div class="nav-label">メインメニュー</div>
+
+<nav>
+<a class="nav-link" href="index.html">① ホーム</a>
+<a class="nav-link active" href="staff.html">② スタッフ管理</a>
+<a class="nav-link" href="shift.html">③ シフト管理</a>
+<a class="nav-link" href="results.html">④ 勤務実績・集計</a>
+</nav>
+</aside>
+
+<main>
+<header class="top">
+<div>
+<div class="crumb">ホーム / スタッフ管理</div>
+<h1>スタッフ管理</h1>
+</div>
+<span class="admin">管理者</span>
+</header>
+
+<div class="intro">
+<div>
+<h2>スタッフ情報管理</h2>
+<p>スタッフ情報の確認・追加・更新・削除を行います。</p>
+</div>
+</div>
+
+<div class="function-nav">
+<button class="active" data-view="list"
+onclick="showView('list',this)">スタッフ一覧</button>
+
+<button data-view="add"
+onclick="showView('add',this)">新規登録</button>
+
+<button data-view="edit"
+onclick="showView('edit',this)">情報更新・削除</button>
+</div>
+
+<!-- スタッフ一覧 -->
+<section id="view-list" class="view">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>スタッフ一覧</h3>
+<p>登録されているスタッフ情報を表示します。</p>
+</div>
+<input class="search" type="text"
+placeholder="スタッフを検索..."
+oninput="filterRows(this,'staff-table')">
+</div>
+
+<div class="table-wrap">
+<table id="staff-table">
+<thead>
+<tr>
+<th>スタッフID</th>
+<th>氏名</th>
+<th>電話番号</th>
+<th>雇用形態</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 新規登録 -->
+<section id="view-add" class="view hidden">
+<div class="panel">
+<h3>スタッフ新規登録</h3>
+<p class="muted">新しいスタッフの情報を入力してください。</p>
+
+<form class="form-grid" onsubmit="addRecord(event,'staff')">
+<label>
+氏名
+<input type="text" name="name" required>
+</label>
+
+<label>
+電話番号
+<input type="text" name="phone">
+</label>
+
+<label>
+雇用形態
+<select name="role" required>
+<option value="アルバイト">アルバイト</option>
+<option value="パート">パート</option>
+</select>
+</label>
+
+<div class="form-actions">
+<button class="btn" type="submit">登録する</button>
+<button class="btn secondary" type="reset">クリア</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- 更新・削除 -->
+<section id="view-edit" class="view hidden">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>スタッフ情報更新・削除</h3>
+<p>更新または削除するスタッフを選択してください。</p>
+</div>
+</div>
+
+<div class="table-wrap">
+<table id="staff-edit-table">
+<thead>
+<tr>
+<th>スタッフID</th>
+<th>氏名</th>
+<th>電話番号</th>
+<th>雇用形態</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="staff-edit-form" class="edit-form hidden">
+<h3>選択したスタッフの情報</h3>
+
+<form id="staff-update-form"
+class="form-grid"
+onsubmit="updateRecord(event,'staff')">
+
+<label>
+スタッフID
+<input type="text" name="id" required>
+</label>
+
+<label>
+氏名
+<input type="text" name="name" required>
+</label>
+
+<label>
+電話番号
+<input type="text" name="phone">
+</label>
+
+<label>
+雇用形態
+<select name="role">
+<option value="アルバイト">アルバイト</option>
+<option value="パート">パート</option>
+</select>
+</label>
+
+<div class="form-actions">
+<button class="btn" type="submit">更新する</button>
+<button class="btn danger" type="button"
+onclick="deleteSelected('staff')">削除する</button>
+<button class="btn secondary" type="button"
+onclick="cancelEdit('staff')">キャンセル</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<footer>© 2026 勤務管理システム</footer>
+</main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

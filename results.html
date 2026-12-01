@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勤務実績・集計</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+勤務管理システム
+<small>SHIFT MANAGEMENT</small>
+</div>
+
+<div class="nav-label">メインメニュー</div>
+
+<nav>
+<a class="nav-link" href="index.html">① ホーム</a>
+<a class="nav-link" href="staff.html">② スタッフ管理</a>
+<a class="nav-link" href="shift.html">③ シフト管理</a>
+<a class="nav-link active" href="results.html">④ 勤務実績・集計</a>
+</nav>
+</aside>
+
+<main>
+<header class="top">
+<div>
+<div class="crumb">ホーム / 勤務実績・集計</div>
+<h1>勤務実績・集計</h1>
+</div>
+<span class="admin">管理者</span>
+</header>
+
+<div class="intro">
+<div>
+<h2>勤務実績管理</h2>
+<p>実際の勤務時間を登録し、月別の勤務実績を集計します。</p>
+</div>
+</div>
+
+<div class="function-nav">
+<button class="active" data-view="list"
+onclick="showView('list',this)">勤務実績一覧</button>
+
+<button data-view="add"
+onclick="showView('add',this)">実績登録</button>
+
+<button data-view="edit"
+onclick="showView('edit',this)">情報更新・削除</button>
+</div>
+
+<!-- 勤務実績一覧 -->
+<section id="view-list" class="view">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>勤務実績一覧</h3>
+<p>登録されている勤務実績を表示します。</p>
+</div>
+<input class="search" type="text"
+placeholder="スタッフ名などで検索..."
+oninput="filterRows(this,'result-table')">
+</div>
+
+<div class="table-wrap">
+<table id="result-table">
+<thead>
+<tr>
+<th>実績ID</th>
+<th>スタッフ名</th>
+<th>勤務日</th>
+<th>勤務時間</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+
+<!-- 月別集計 -->
+<div class="panel monthly-area">
+<div class="panel-head">
+<div>
+<h3>月別勤務時間集計</h3>
+<p>月を選択してスタッフごとの勤務実績を確認します。</p>
+</div>
+
+<input
+type="month"
+id="month-filter"
+class="search"
+onchange="renderMonthly()">
+</div>
+
+<div class="table-wrap">
+<table id="monthly-table">
+<thead>
+<tr>
+<th>スタッフ名</th>
+<th>勤務日数</th>
+<th>合計勤務時間</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 実績登録 -->
+<section id="view-add" class="view hidden">
+<div class="panel">
+<h3>勤務実績新規登録</h3>
+<p class="muted">実際の勤務情報を入力してください。</p>
+
+<form class="form-grid" onsubmit="addRecord(event,'result')">
+<label>
+スタッフ名
+<input type="text" name="name" required>
+</label>
+
+<label>
+勤務日
+<input type="date" name="date" required>
+</label>
+
+<label>
+勤務時間
+<input type="number" name="hours"
+min="0.5" max="5" step="0.5" required>
+</label>
+
+<div class="form-actions">
+<button class="btn" type="submit">登録する</button>
+<button class="btn secondary" type="reset">クリア</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- 更新・削除 -->
+<section id="view-edit" class="view hidden">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>勤務実績更新・削除</h3>
+<p>更新または削除する勤務実績を選択してください。</p>
+</div>
+</div>
+
+<div class="table-wrap">
+<table id="result-edit-table">
+<thead>
+<tr>
+<th>実績ID</th>
+<th>スタッフ名</th>
+<th>勤務日</th>
+<th>勤務時間</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="result-edit-form" class="edit-form hidden">
+<h3>選択した勤務実績の情報</h3>
+
+<form id="result-update-form"
+class="form-grid"
+onsubmit="updateRecord(event,'result')">
+
+<input type="hidden" name="id">
+
+<label>
+スタッフ名
+<input type="text" name="name" required>
+</label>
+
+<label>
+勤務日
+<input type="date" name="date" required>
+</label>
+
+<label>
+勤務時間
+<input type="number" name="hours"
+min="0.5" max="5" step="0.5" required>
+</label>
+
+<div class="form-actions">
+<button class="btn" type="submit">更新する</button>
+<button class="btn danger" type="button"
+onclick="deleteSelected('result')">削除する</button>
+<button class="btn secondary" type="button"
+onclick="cancelEdit('result')">キャンセル</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<footer>© 2026 勤務管理システム</footer>
+</main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

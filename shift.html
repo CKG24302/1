@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シフト管理</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+勤務管理システム
+<small>SHIFT MANAGEMENT</small>
+</div>
+
+<div class="nav-label">メインメニュー</div>
+
+<nav>
+<a class="nav-link" href="index.html">① ホーム</a>
+<a class="nav-link" href="staff.html">② スタッフ管理</a>
+<a class="nav-link active" href="shift.html">③ シフト管理</a>
+<a class="nav-link" href="results.html">④ 勤務実績・集計</a>
+</nav>
+</aside>
+
+<main>
+<header class="top">
+<div>
+<div class="crumb">ホーム / シフト管理</div>
+<h1>シフト管理</h1>
+</div>
+<span class="admin">管理者</span>
+</header>
+
+<div class="intro">
+<div>
+<h2>シフト情報管理</h2>
+<p>スタッフの勤務予定を確認・登録・更新・削除します。</p>
+</div>
+</div>
+
+<div class="function-nav">
+<button class="active" data-view="list"
+onclick="showView('list',this)">シフト一覧</button>
+
+<button data-view="add"
+onclick="showView('add',this)">シフト登録</button>
+
+<button data-view="edit"
+onclick="showView('edit',this)">情報更新・削除</button>
+</div>
+
+<!-- シフト一覧 -->
+<section id="view-list" class="view">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>シフト一覧</h3>
+<p>登録されている勤務予定を表示します。</p>
+</div>
+<input class="search" type="text"
+placeholder="スタッフ名などで検索..."
+oninput="filterRows(this,'shift-table')">
+</div>
+
+<div class="table-wrap">
+<table id="shift-table">
+<thead>
+<tr>
+<th>シフトID</th>
+<th>スタッフ名</th>
+<th>勤務日</th>
+<th>開始時間</th>
+<th>終了時間</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- シフト登録 -->
+<section id="view-add" class="view hidden">
+<div class="panel">
+<h3>シフト新規登録</h3>
+<p class="muted">勤務予定の情報を入力してください。</p>
+
+<form class="form-grid" onsubmit="addRecord(event,'shift')">
+<label>
+スタッフ名
+<input type="text" name="name" required>
+</label>
+
+<label>
+勤務日
+<input type="date" name="date" required>
+</label>
+
+<label>
+開始時間
+<input type="time" name="start" required>
+</label>
+
+<label>
+終了時間
+<input type="time" name="end" required>
+</label>
+
+<div class="form-actions">
+<button class="btn" type="submit">登録する</button>
+<button class="btn secondary" type="reset">クリア</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- 更新・削除 -->
+<section id="view-edit" class="view hidden">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>シフト情報更新・削除</h3>
+<p>更新または削除するシフトを選択してください。</p>
+</div>
+</div>
+
+<div class="table-wrap">
+<table id="shift-edit-table">
+<thead>
+<tr>
+<th>シフトID</th>
+<th>スタッフ名</th>
+<th>勤務日</th>
+<th>開始時間</th>
+<th>終了時間</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="shift-edit-form" class="edit-form hidden">
+<h3>選択したシフトの情報</h3>
+
+<form id="shift-update-form"
+class="form-grid"
+onsubmit="updateRecord(event,'shift')">
+
+<label>
+シフトID
+<input type="text" name="id" required>
+</label>
+
+<label>
+スタッフ名
+<input type="text" name="name" required>
+</label>
+
+<label>
+勤務日
+<input type="date" name="date" required>
+</label>
+
+<label>
+開始時間
+<input type="time" name="start" required>
+</label>
+
+<label>
+終了時間
+<input type="time" name="end" required>
+</label>
+
+<div class="form-actions">
+<button class="btn" type="submit">更新する</button>
+<button class="btn danger" type="button"
+onclick="deleteSelected('shift')">削除する</button>
+<button class="btn secondary" type="button"
+onclick="cancelEdit('shift')">キャンセル</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<footer>© 2026 勤務管理システム</footer>
+</main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
