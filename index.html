@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ホーム</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+勤務管理システム
+<small>SHIFT MANAGEMENT</small>
+</div>
+
+<div class="nav-label">メインメニュー</div>
+
+<nav>
+<a class="nav-link active" href="index.html">① ホーム</a>
+<a class="nav-link " href="staff.html">② スタッフ管理</a>
+<a class="nav-link " href="shift.html">③ シフト管理</a>
+<a class="nav-link " href="results.html">④ 勤務実績・集計</a>
+</nav>
+</aside>
+
+<main>
+<header class="top">
+<div>
+<div class="crumb">ホーム / ホーム</div>
+<h1>ホーム</h1>
+</div>
+<span class="admin">管理者</span>
+</header>
+
+<section class="panel">
+<h3> システム概要</h3>
+<p class="muted">
+スタッフ情報、シフト予定、勤務実績を確認・管理するシステムです。
+</p>
+
+<div class="stat-row">
+<div class="stat">
+<span>スタッフ数</span>
+<strong id="home-staff-count">3</strong>
+</div>
+
+<div class="stat">
+<span>シフト登録数</span>
+<strong id="home-shift-count">3</strong>
+</div>
+
+<div class="stat">
+<span>勤務実績件数</span>
+<strong id="home-result-count">3</strong>
+</div>
+</div>
+</section>
+
+<div class="intro">
+<div>
+<h2> 管理画面</h2>
+<p>各管理画面へ移動できます。</p>
+</div>
+</div>
+
+<section class="cards">
+
+<a class="module" href="index.html">
+<small>01 / HOME</small>
+<h3>ホーム</h3>
+<p>システム概要を確認します。</p>
+<b>ホームへ →</b>
+</a>
+
+<a class="module" href="staff.html">
+<small>02 / STAFF</small>
+<h3>スタッフ管理</h3>
+<p>スタッフ一覧・追加・更新・削除。</p>
+<b>スタッフ管理へ →</b>
+</a>
+
+<a class="module" href="shift.html">
+<small>03 / SHIFT</small>
+<h3>シフト管理</h3>
+<p>シフト一覧・入力・更新・削除。</p>
+<b>シフト管理へ →</b>
+</a>
+
+<a class="module" href="results.html">
+<small>04 / REPORT</small>
+<h3>勤務実績・集計</h3>
+<p>実績一覧・入力・更新・削除・月別集計。</p>
+<b>勤務実績・集計へ →</b>
+</a>
+
+</section>
+
+<footer>© 2026 勤務管理システム</footer>
+</main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
